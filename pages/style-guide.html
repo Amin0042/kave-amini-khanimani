@@ -22,13 +22,13 @@
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://embed.figma.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..700;1,400..600&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
         rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style-guide.css">
     <link rel="icon" type="image/svg+xml" href="../Assets/Icons/Yellow Corrected Favicon Lion Icon yellow color.svg" />
     <title>Style Guide — Kave Amini Khanimani</title>
     <meta name="application-name" content="Kave Amini Khanimani" />
@@ -102,25 +102,327 @@
             </div>
         </nav>
     </header>
-    <main>
-        <!-- Style guide: the live Figma file in an embed frame.
-             To connect it, paste the Figma share link (Share → "Anyone with
-             the link" → Copy link) into data-figma-link below. The script at
-             the bottom of this page turns it into an embed.figma.com address,
-             so edits made in Figma show up here without touching this file.
-             Until a link is set, the frame shows a short "coming soon" note. -->
+    <main class="sg">
+        <!-- Style guide: the Figma frames (Typography, Colors, UI Elements)
+             rebuilt in HTML and CSS. Every value here is copied from the
+             Figma file; if a value changes there, change it here too.
+             Styles: css/style-guide.css. -->
         <section class="section style-guide" id="style-guide">
             <h2>Style Guide</h2>
-            <p>The visual system behind my work: colour, type, logo and the components this site is built from. It’s the live Figma file, so you can pan, zoom and inspect any&nbsp;frame.</p>
+            <p>The visual system behind my work: typefaces and type scale, colour palette and button states. Every specimen below is set in live type and colour, so you can select any value and copy&nbsp;it.</p>
 
-            <div class="style-guide-frame" data-figma-link="https://www.figma.com/design/FfbbMa0H21nmJ1hP1mRiuy/Amini-Khanimani-Kave-dsn1715?node-id=22-488">
-                <p class="style-guide-empty">The style guide will appear here&nbsp;soon.</p>
+            <nav class="sg-contents" aria-label="Style guide sections">
+                <ul>
+                    <li><a href="#typography">Typography</a></li>
+                    <li><a href="#colours">Colours</a></li>
+                    <li><a href="#buttons">Buttons</a></li>
+                </ul>
+            </nav>
+        </section>
+
+        <!-- ==================== Typography ==================== -->
+        <section class="section sg-section" id="typography" aria-labelledby="typography-title">
+            <h2 id="typography-title">Typography</h2>
+
+            <div class="sg-family">
+                <div class="sg-family-info">
+                    <h3 class="sg-subhead">Headlines &amp; Subtitles</h3>
+                    <p>This typeface is used for all the headlines, subtitles, and UI elements like buttons and input&nbsp;fields.</p>
+                    <dl class="sg-meta sg-card">
+                        <dt>Typeface name</dt>
+                        <dd class="sg-family-name sg-serif">Cormorant Garamond</dd>
+                        <dt>Source</dt>
+                        <dd><a href="https://fonts.google.com/specimen/Cormorant+Garamond" target="_blank" rel="noopener">Google Fonts</a></dd>
+                    </dl>
+                </div>
+                <div class="sg-specimen sg-card sg-serif" role="img"
+                    aria-label="Cormorant Garamond specimen: Aa, the alphabet in capitals and lowercase, numerals and symbols">
+                    <span class="sg-specimen-aa">Aa</span>
+                    <span class="sg-specimen-line">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
+                    <span class="sg-specimen-line">abcdefghijklmnopqrstuvwxyz</span>
+                    <span class="sg-specimen-line">0123456789 !@#$%^&amp;*()</span>
+                </div>
             </div>
 
-            <p class="style-guide-actions" hidden>
-                <a class="btn style-guide-open" href="#" target="_blank" rel="noopener">Open in Figma</a>
-            </p>
+            <div class="sg-family">
+                <div class="sg-family-info">
+                    <h3 class="sg-subhead">Body &amp; Captions</h3>
+                    <p>This typeface is used for all the main body text and&nbsp;captions.</p>
+                    <dl class="sg-meta sg-card">
+                        <dt>Typeface name</dt>
+                        <dd class="sg-family-name sg-sans">Inter</dd>
+                        <dt>Source</dt>
+                        <dd><a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener">Google Fonts</a></dd>
+                    </dl>
+                </div>
+                <div class="sg-specimen sg-card sg-sans" role="img"
+                    aria-label="Inter specimen: Aa, the alphabet in capitals and lowercase, numerals and symbols">
+                    <span class="sg-specimen-aa">Aa</span>
+                    <span class="sg-specimen-line">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
+                    <span class="sg-specimen-line">abcdefghijklmnopqrstuvwxyz</span>
+                    <span class="sg-specimen-line">0123456789 !@#$%^&amp;*()</span>
+                </div>
+            </div>
+
+            <!-- Each row's spec is set once, as custom properties on the
+                 <tr>: --ff family, --fs size, --lh line height, --fw
+                 weight, --ls letter spacing. The sample reads them. -->
+            <div class="sg-scale">
+                <h3 class="sg-subhead" id="scale-desktop">Desktop</h3>
+                <table class="sg-scale-table" aria-labelledby="scale-desktop">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="sg-col-sample">Sample</th>
+                            <th scope="col">Element</th>
+                            <th scope="col">Typeface</th>
+                            <th scope="col">Size</th>
+                            <th scope="col">Line height</th>
+                            <th scope="col">Weight</th>
+                            <th scope="col">Letter spacing</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="sg-row--heading" style="--ff: var(--sg-serif); --fs: 4.5rem; --lh: 1.25; --fw: 600; --ls: -0.03em;">
+                            <td class="sg-sample-cell"><span class="sg-sample">The quick brown fox jumps over the lazy&nbsp;dog.</span></td>
+                            <th scope="row" data-label="Element">h1</th>
+                            <td class="sg-typeface" data-label="Typeface">Cormorant Garamond</td>
+                            <td data-label="Size">72px</td>
+                            <td data-label="Line height">125%</td>
+                            <td data-label="Weight">600</td>
+                            <td data-label="Letter spacing">−3%</td>
+                        </tr>
+                        <tr class="sg-row--heading" style="--ff: var(--sg-serif); --fs: 3.375rem; --lh: 1.25; --fw: 600; --ls: -0.03em;">
+                            <td class="sg-sample-cell"><span class="sg-sample">The quick brown fox jumps over the lazy&nbsp;dog.</span></td>
+                            <th scope="row" data-label="Element">h2</th>
+                            <td class="sg-typeface" data-label="Typeface">Cormorant Garamond</td>
+                            <td data-label="Size">54px</td>
+                            <td data-label="Line height">125%</td>
+                            <td data-label="Weight">600</td>
+                            <td data-label="Letter spacing">−3%</td>
+                        </tr>
+                        <tr class="sg-row--heading" style="--ff: var(--sg-serif); --fs: 2.8125rem; --lh: 1.5; --fw: 600; --ls: -0.03em;">
+                            <td class="sg-sample-cell"><span class="sg-sample">The quick brown fox jumps over the lazy&nbsp;dog.</span></td>
+                            <th scope="row" data-label="Element">h3</th>
+                            <td class="sg-typeface" data-label="Typeface">Cormorant Garamond</td>
+                            <td data-label="Size">45px</td>
+                            <td data-label="Line height">150%</td>
+                            <td data-label="Weight">600</td>
+                            <td data-label="Letter spacing">−3%</td>
+                        </tr>
+                        <tr style="--ff: var(--sg-sans); --fs: 1.375rem; --lh: 1.6; --fw: 500; --ls: 0;">
+                            <td class="sg-sample-cell"><span class="sg-sample">The quick brown fox jumps over the lazy&nbsp;dog.</span></td>
+                            <th scope="row" data-label="Element">p</th>
+                            <td class="sg-typeface" data-label="Typeface">Inter</td>
+                            <td data-label="Size">22px</td>
+                            <td data-label="Line height">160%</td>
+                            <td data-label="Weight">500</td>
+                            <td data-label="Letter spacing">0</td>
+                        </tr>
+                        <tr style="--ff: var(--sg-sans); --fs: 1rem; --lh: 1; --fw: 600; --ls: 0;">
+                            <td class="sg-sample-cell"><span class="sg-sample">Button</span></td>
+                            <th scope="row" data-label="Element">Button</th>
+                            <td class="sg-typeface" data-label="Typeface">Inter</td>
+                            <td data-label="Size">16px</td>
+                            <td data-label="Line height">100%</td>
+                            <td data-label="Weight">600</td>
+                            <td data-label="Letter spacing">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sg-scale">
+                <h3 class="sg-subhead" id="scale-mobile">Mobile</h3>
+                <table class="sg-scale-table" aria-labelledby="scale-mobile">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="sg-col-sample">Sample</th>
+                            <th scope="col">Element</th>
+                            <th scope="col">Typeface</th>
+                            <th scope="col">Size</th>
+                            <th scope="col">Line height</th>
+                            <th scope="col">Weight</th>
+                            <th scope="col">Letter spacing</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="sg-row--heading" style="--ff: var(--sg-serif); --fs: 3.1875rem; --lh: 1.25; --fw: 700; --ls: -0.01em;">
+                            <td class="sg-sample-cell"><span class="sg-sample">The quick brown fox jumps over the lazy&nbsp;dog.</span></td>
+                            <th scope="row" data-label="Element">h1</th>
+                            <td class="sg-typeface" data-label="Typeface">Cormorant Garamond</td>
+                            <td data-label="Size">51px</td>
+                            <td data-label="Line height">125%</td>
+                            <td data-label="Weight">700</td>
+                            <td data-label="Letter spacing">−1%</td>
+                        </tr>
+                        <tr class="sg-row--heading" style="--ff: var(--sg-serif); --fs: 2.375rem; --lh: 1.25; --fw: 700; --ls: 0;">
+                            <td class="sg-sample-cell"><span class="sg-sample">The quick brown fox jumps over the lazy&nbsp;dog.</span></td>
+                            <th scope="row" data-label="Element">h2</th>
+                            <td class="sg-typeface" data-label="Typeface">Cormorant Garamond</td>
+                            <td data-label="Size">38px</td>
+                            <td data-label="Line height">125%</td>
+                            <td data-label="Weight">700</td>
+                            <td data-label="Letter spacing">0</td>
+                        </tr>
+                        <tr class="sg-row--heading" style="--ff: var(--sg-serif); --fs: 2rem; --lh: 1.25; --fw: 700; --ls: 0;">
+                            <td class="sg-sample-cell"><span class="sg-sample">The quick brown fox jumps over the lazy&nbsp;dog.</span></td>
+                            <th scope="row" data-label="Element">h3</th>
+                            <td class="sg-typeface" data-label="Typeface">Cormorant Garamond</td>
+                            <td data-label="Size">32px</td>
+                            <td data-label="Line height">125%</td>
+                            <td data-label="Weight">700</td>
+                            <td data-label="Letter spacing">0</td>
+                        </tr>
+                        <tr style="--ff: var(--sg-sans); --fs: 1.15625rem; --lh: 1.5; --fw: 500; --ls: 0;">
+                            <td class="sg-sample-cell"><span class="sg-sample">The quick brown fox jumps over the lazy&nbsp;dog.</span></td>
+                            <th scope="row" data-label="Element">p</th>
+                            <td class="sg-typeface" data-label="Typeface">Inter</td>
+                            <td data-label="Size">18.5px</td>
+                            <td data-label="Line height">150%</td>
+                            <td data-label="Weight">500</td>
+                            <td data-label="Letter spacing">0</td>
+                        </tr>
+                        <tr style="--ff: var(--sg-sans); --fs: 1.15625rem; --lh: 1.5; --fw: 500; --ls: 0;">
+                            <td class="sg-sample-cell"><span class="sg-sample sg-sample--link">The quick brown fox jumps over the lazy&nbsp;dog.</span></td>
+                            <th scope="row" data-label="Element">a</th>
+                            <td class="sg-typeface" data-label="Typeface">Inter</td>
+                            <td data-label="Size">18.5px</td>
+                            <td data-label="Line height">150%</td>
+                            <td data-label="Weight">500</td>
+                            <td data-label="Letter spacing">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
+
+        <!-- ==================== Colours ====================
+             --c is the swatch colour, --on its label colour (ivory on the
+             dark colours, near-black on the light ones). Literal values:
+             these must not follow the light theme's token swap. -->
+        <section class="section sg-section" id="colours" aria-labelledby="colours-title">
+            <h2 id="colours-title">Colours</h2>
+
+            <div class="sg-colour-group">
+                <h3 class="sg-subhead">Primary and Secondary Colour</h3>
+                <div class="sg-swatch-row">
+                    <div class="sg-swatch">
+                        <div class="sg-band" style="--c: #0a0a0b; --on: #e8e4d8;">
+                            <span class="sg-band-label"><span class="sg-band-name">Primary black</span> <span class="sg-hex">#0A0A0B</span></span>
+                        </div>
+                    </div>
+                    <div class="sg-swatch">
+                        <div class="sg-band" style="--c: #1a1a1d; --on: #e8e4d8;">
+                            <span class="sg-band-label"><span class="sg-band-name">Secondary black</span> <span class="sg-hex">#1A1A1D</span></span>
+                        </div>
+                        <div class="sg-band" style="--c: #0a0a0b; --on: #e8e4d8;">
+                            <span class="sg-band-label"><span class="sg-band-name">Primary black</span> <span class="sg-hex">#0A0A0B</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sg-swatch-row">
+                    <div class="sg-swatch">
+                        <div class="sg-band" style="--c: #c6a85a; --on: #0a0a0b;">
+                            <span class="sg-band-label"><span class="sg-band-name">Primary gold</span> <span class="sg-hex">#C6A85A</span></span>
+                        </div>
+                    </div>
+                    <div class="sg-swatch">
+                        <div class="sg-band" style="--c: #8f7a3e; --on: #0a0a0b;">
+                            <span class="sg-band-label"><span class="sg-band-name">Muted gold</span> <span class="sg-hex">#8F7A3E</span></span>
+                        </div>
+                        <div class="sg-band" style="--c: #c6a85a; --on: #0a0a0b;">
+                            <span class="sg-band-label"><span class="sg-band-name">Primary gold</span> <span class="sg-hex">#C6A85A</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sg-colour-group">
+                <h3 class="sg-subhead">Neutral Colours</h3>
+                <div class="sg-swatch-row">
+                    <div class="sg-swatch sg-swatch--pair">
+                        <div class="sg-band" style="--c: #e8e4d8; --on: #0a0a0b;">
+                            <span class="sg-band-label"><span class="sg-band-name">Ivory</span> <span class="sg-hex">#E8E4D8</span></span>
+                        </div>
+                        <div class="sg-band" style="--c: #ffffff; --on: #0a0a0b;">
+                            <span class="sg-band-label"><span class="sg-band-name">White</span> <span class="sg-hex">#FFFFFF</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sg-colour-group">
+                <h3 class="sg-subhead">Tertiary Colour</h3>
+                <div class="sg-swatch-row">
+                    <div class="sg-swatch">
+                        <div class="sg-band" style="--c: #7a1c22; --on: #e8e4d8;">
+                            <span class="sg-band-label"><span class="sg-band-name">Secondary red</span> <span class="sg-hex">#7A1C22</span></span>
+                        </div>
+                    </div>
+                    <div class="sg-swatch">
+                        <div class="sg-band" style="--c: #5a0f14; --on: #e8e4d8;">
+                            <span class="sg-band-label"><span class="sg-band-name">Primary red</span> <span class="sg-hex">#5A0F14</span></span>
+                        </div>
+                        <div class="sg-band" style="--c: #7a1c22; --on: #e8e4d8;">
+                            <span class="sg-band-label"><span class="sg-band-name">Secondary red</span> <span class="sg-hex">#7A1C22</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sg-colour-group">
+                <h3 class="sg-subhead">Full Palette</h3>
+                <ul class="sg-palette">
+                    <li style="--c: #0a0a0b;"><span class="sg-palette-chip" aria-hidden="true"></span><span class="sg-palette-name">Primary black</span><span class="sg-hex">#0A0A0B</span></li>
+                    <li style="--c: #1a1a1d;"><span class="sg-palette-chip" aria-hidden="true"></span><span class="sg-palette-name">Secondary black</span><span class="sg-hex">#1A1A1D</span></li>
+                    <li style="--c: #c6a85a;"><span class="sg-palette-chip" aria-hidden="true"></span><span class="sg-palette-name">Primary gold</span><span class="sg-hex">#C6A85A</span></li>
+                    <li style="--c: #8f7a3e;"><span class="sg-palette-chip" aria-hidden="true"></span><span class="sg-palette-name">Muted gold</span><span class="sg-hex">#8F7A3E</span></li>
+                    <li style="--c: #e8e4d8;"><span class="sg-palette-chip" aria-hidden="true"></span><span class="sg-palette-name">Ivory</span><span class="sg-hex">#E8E4D8</span></li>
+                    <li style="--c: #5a0f14;"><span class="sg-palette-chip" aria-hidden="true"></span><span class="sg-palette-name">Primary red</span><span class="sg-hex">#5A0F14</span></li>
+                    <li style="--c: #7a1c22;"><span class="sg-palette-chip" aria-hidden="true"></span><span class="sg-palette-name">Secondary red</span><span class="sg-hex">#7A1C22</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================== Buttons ====================
+             The Default column is real <button>s with live hover and
+             pressed states; the Hover and Pressed columns hold each state
+             still (.is-hover / .is-pressed) so all six read at once. -->
+        <section class="section sg-section" id="buttons" aria-labelledby="buttons-title">
+            <h2 id="buttons-title">Buttons</h2>
+            <p class="sg-note">The Default buttons are live: hover over one or press it to see the other two&nbsp;states.</p>
+
+            <div class="sg-buttons-card sg-card">
+                <table class="sg-button-table">
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="visually-hidden">Variant</span></th>
+                            <th scope="col">Default</th>
+                            <th scope="col">Hover</th>
+                            <th scope="col">Pressed</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Primary</th>
+                            <td data-label="Default"><button type="button" class="sg-btn sg-btn--primary">Button</button></td>
+                            <td data-label="Hover"><span class="sg-btn sg-btn--primary is-hover">Button</span></td>
+                            <td data-label="Pressed"><span class="sg-btn sg-btn--primary is-pressed">Button</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Secondary</th>
+                            <td data-label="Default"><button type="button" class="sg-btn sg-btn--secondary">Button</button></td>
+                            <td data-label="Hover"><span class="sg-btn sg-btn--secondary is-hover">Button</span></td>
+                            <td data-label="Pressed"><span class="sg-btn sg-btn--secondary is-pressed">Button</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="sg-source">
+            <a class="btn" href="https://www.figma.com/design/FfbbMa0H21nmJ1hP1mRiuy/Amini-Khanimani-Kave-dsn1715?node-id=22-488" target="_blank" rel="noopener">View in Figma</a>
+        </div>
     </main>
 
     <section class="section footer" id="footer">
@@ -172,43 +474,10 @@
     </section>
 
     <script>
-        // Builds the Figma embed from the plain share link in
-        // data-figma-link. Figma's embed host takes the same path as the
-        // share link (/design/<key>/<name>?node-id=…, or /proto/… for a
-        // prototype) plus embed-host=share. Anything that isn't a
-        // figma.com link is ignored and the "coming soon" note stays.
-        (function () {
-            var frame = document.querySelector(".style-guide-frame");
-            if (!frame) return;
-            var raw = (frame.getAttribute("data-figma-link") || "").trim();
-            if (!raw) return;
-
-            var link;
-            try {
-                link = new URL(raw);
-            } catch (error) {
-                return;
-            }
-            if (!/(^|\.)figma\.com$/.test(link.hostname)) return;
-
-            var embed = new URL(link.pathname + link.search, "https://embed.figma.com");
-            embed.searchParams.set("embed-host", "share");
-
-            var iframe = document.createElement("iframe");
-            iframe.src = embed.toString();
-            iframe.title = "Kave Amini Khanimani style guide (Figma)";
-            iframe.loading = "lazy";
-            iframe.allowFullscreen = true;
-            frame.replaceChildren(iframe);
-            frame.classList.add("is-live");
-
-            var actions = document.querySelector(".style-guide-actions");
-            var open = document.querySelector(".style-guide-open");
-            if (actions && open) {
-                open.href = link.toString();
-                actions.hidden = false;
-            }
-        })();
+        // iOS Safari only applies :active to a tapped element when a touch
+        // listener exists, so without this the live buttons in the
+        // Buttons section would never show their pressed state on iPhone.
+        document.addEventListener("touchstart", function () {}, { passive: true });
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
