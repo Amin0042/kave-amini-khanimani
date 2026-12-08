@@ -3736,8 +3736,43 @@ body.light .archive-detail-shell {
   line-height: 1.25;
 }
 
-.case-study .archive-detail-shell > .case-study-media + h3 {
+.case-study .archive-detail-shell > .case-study-media + h3,
+.case-study .archive-detail-shell > .case-study-figure + h3 {
   margin-top: 2.25rem;
+}
+
+/* Artwork on a project page (The Golden Ages of Iran): full measure,
+   framed like the category cards' thumbnails, and clickable into the
+   enlarged viewer (main.js wires every .case-study-figure img). */
+.case-study .case-study-figure {
+  margin: 1.5rem 0 0.5rem;
+}
+
+.case-study .case-study-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--gold-border-card);
+  cursor:
+    var(--gothic-cursor-url) 16 5,
+    zoom-in;
+}
+
+.case-study .case-study-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--body-copy-colour);
+  text-align: center;
+}
+
+/* A landscape artwork on a category card (the Design Systems logo) keeps
+   its own 3:2 shape instead of the square crop, so nothing is cut off. */
+.category-project-media img.is-landscape {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8522 / 5646;
 }
 
 .case-study .archive-detail-shell > p:not(.archive-detail-label) {
@@ -3782,6 +3817,12 @@ body.light .archive-detail-shell {
   padding: 1.1rem 0;
   border-top: 1px solid rgba(var(--gold-rgb), 0.3);
   border-bottom: 1px solid rgba(var(--gold-rgb), 0.3);
+}
+
+/* Prose straight after a facts block (the Golden Ages brief) gets the
+   same breathing room the block has above it, not a tight rule. */
+.case-study-meta + p {
+  margin-top: 1.75rem;
 }
 
 .case-study-meta li {
