@@ -2507,7 +2507,7 @@ if (typeof document !== "undefined") {
     "/pages/bharat.html",
     "/pages/iran.html",
     "/pages/creation.html",
-    "/pages/computer-graphics.html",
+    "/pages/design-systems.html",
     "/pages/graphic-design.html",
     "/pages/Personl_Vault.html",
     "/pages/Motion_Vault.html",
@@ -3412,7 +3412,7 @@ if (typeof document !== "undefined") {
 
   // Previous/1 2 3/Next page-locator row for the Chronological Archive's
   // four category pages (Typography/Graphic Design/Motion Graphics/
-  // Computer Graphics), one independent instance per page since each has
+  // Design Systems), one independent instance per page since each has
   // its own `.category-projects` section. A category's projects are
   // static markup already on the page, so "changing page" here just
   // shows/hides the existing `.category-project` articles rather than
