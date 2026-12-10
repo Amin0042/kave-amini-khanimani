@@ -532,6 +532,10 @@ body.light .antiquarium-inspector-description {
   }
 }
 
+.antiquarium-fallback h2 {
+  font-size: var(--h3-size);
+}
+
 .antiquarium-fallback p {
   max-width: 52ch;
 }
@@ -542,7 +546,7 @@ body.light .antiquarium-inspector-description {
    body.light h1-h6/p rules force those to near-black. Without this,
    anyone who lands on the fallback (no WebGL / too weak a GPU) in
    light mode would see black text on a black panel. */
-body.light .antiquarium-fallback h3,
+body.light .antiquarium-fallback h2,
 body.light .antiquarium-fallback p {
   color: #f3efe5;
 }

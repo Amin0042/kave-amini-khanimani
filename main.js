@@ -2718,7 +2718,7 @@ if (typeof document !== "undefined") {
         return;
       }
 
-      const title = project.querySelector(".category-project-copy h3");
+      const title = project.querySelector(".category-project-copy h2");
 
       media.setAttribute("role", "link");
       media.setAttribute("tabindex", "0");
@@ -2984,14 +2984,17 @@ if (typeof document !== "undefined") {
 
   function openImageModal(image) {
     imageModalTrigger = document.activeElement;
-    const imageTitle = image.alt || "Artwork preview";
+    // Artworks keep their short title in data-title and a fuller
+    // description in alt (for search engines and screen readers); the
+    // viewer's heading shows the title.
+    const imageTitle = image.dataset.title || image.alt || "Artwork preview";
     const imageDescription =
       image.dataset.description || defaultImageModalDescription;
 
     // Grids show a small thumbnail; data-full points at the original.
     imageModal.image.src =
       image.dataset.full || image.currentSrc || image.src;
-    imageModal.image.alt = imageTitle;
+    imageModal.image.alt = image.alt || imageTitle;
     imageModal.title.textContent = imageTitle;
     typesetText(imageModal.description, imageDescription);
     // Featured Artworks cards and every artwork on the Personal Vault page
@@ -3112,7 +3115,7 @@ if (typeof document !== "undefined") {
   function labelCaseStudyImage(image) {
     image.setAttribute(
       "aria-label",
-      `Open enlarged view of ${image.alt || "artwork"}`,
+      `Open enlarged view of ${image.dataset.title || image.alt || "artwork"}`,
     );
   }
 
@@ -3281,7 +3284,7 @@ if (typeof document !== "undefined") {
       image.setAttribute("role", "button");
       image.setAttribute(
         "aria-label",
-        `Open enlarged view of ${image.alt || "artwork"}`,
+        `Open enlarged view of ${image.dataset.title || image.alt || "artwork"}`,
       );
 
       // Warm the full-size file on hover/focus so the enlarged view is

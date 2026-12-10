@@ -743,6 +743,13 @@ h3 {
 h4 {
   font-size: var(--h4-size);
 }
+/* Heading outline (SEO, Dec 2026): each page's title is its one <h1>, and
+   the headings under it moved up a level so the outline never skips one
+   (title > sections > parts; footer wordmark h2 > NAVIGATION/CONTACT h3).
+   The tags changed for meaning only; these rules keep the old sizes. */
+h1.page-title {
+  font-size: var(--h2-size);
+}
 
 a {
   color: var(--primary-gold-colour) !important;
@@ -1328,7 +1335,7 @@ body.light .theme-icon-moon {
 }
 
 .navbar-brand span {
-  /* Matches .footer-title h3 below it — that one is a bare <h3>, so it
+  /* Matches .footer-title h2 below it — that one is a bare <h2>, so it
      already inherits Cormorant Garamond from the sitewide h1–h4 rule;
      this one is a <span>, so it needs the same family/weight spelled
      out explicitly to read as the same wordmark in both places instead
@@ -3067,6 +3074,7 @@ body.light .about-beam-motes circle {
   width: min(700px, 100%);
   max-width: 700px;
   padding-inline: 1.25rem;
+  h1,
   h2 {
     text-align: center !important;
   }
@@ -3170,6 +3178,9 @@ body.light .about-beam-motes circle {
   align-items: center;
   gap: 3rem;
 }
+.background-icon h3 {
+  font-size: var(--h4-size);
+}
 /* Influence in particular holds up to six separate paragraphs. The
    parent `.background-section` is a flex column with one large gap
    meant to separate icon / heading / body — reused directly between
@@ -3260,7 +3271,7 @@ body.light .about-beam-motes circle {
     inset 0 1px 0 rgba(var(--highlight-rgb), 0.32),
     inset 0 -10px 16px rgba(var(--ink-rgb), 0.32),
     0 8px 20px rgba(var(--ink-rgb), 0.3);
-  h4 {
+  h3 {
     margin: 0.5rem 0 0;
     font-size: clamp(1.45rem, 1.7vw, 1.75rem);
     line-height: 1.2;
@@ -3326,7 +3337,7 @@ body.light .craft-tags li {
   margin: 0 auto;
 }
 
-.archive-container h2 {
+.archive-container :is(h1, h2) {
   text-align: center;
 }
 
@@ -3724,20 +3735,20 @@ body.light .archive-detail-shell {
   max-width: 760px;
 }
 
-.case-study .archive-detail-shell > h3,
+.case-study .archive-detail-shell > h2,
 .case-study .archive-detail-shell > p:not(.archive-detail-label),
 .case-study .archive-detail-shell > ul {
   text-align: left;
 }
 
-.case-study .archive-detail-shell > h3 {
+.case-study .archive-detail-shell > h2 {
   margin: 2.75rem 0 0.9rem;
   font-size: clamp(1.7rem, 2.4vw + 0.9rem, 2.4rem);
   line-height: 1.25;
 }
 
-.case-study .archive-detail-shell > .case-study-media + h3,
-.case-study .archive-detail-shell > .case-study-figure + h3 {
+.case-study .archive-detail-shell > .case-study-media + h2,
+.case-study .archive-detail-shell > .case-study-figure + h2 {
   margin-top: 2.25rem;
 }
 
@@ -3919,7 +3930,7 @@ body.light .archive-detail-shell {
     padding: 2rem 1.25rem;
   }
 
-  .case-study .archive-detail-shell > h3 {
+  .case-study .archive-detail-shell > h2 {
     margin-top: 2.25rem;
   }
 }
@@ -4082,7 +4093,8 @@ body.light .archive-detail-shell {
   text-align: left;
 }
 
-.category-project-copy h3 {
+.category-project-copy h2 {
+  font-size: var(--h3-size);
   text-align: left;
   text-decoration: none;
   line-height: 1.25;
@@ -4150,7 +4162,7 @@ body.light .archive-detail-shell {
   width: 50%;
 }
 
-.notes-container h2 {
+.notes-container :is(h1, h2) {
   text-align: center;
 }
 
@@ -4733,7 +4745,7 @@ body.light .notes-panel-close:hover {
   margin: 0 auto;
 }
 
-.contact-container h2 {
+.contact-container :is(h1, h2) {
   text-align: center;
 }
 
@@ -5347,8 +5359,8 @@ body.light .notes-panel-close:hover {
    phone where the grid is a single full-width column and there's no
    surrounding layout to give it context. Gives both the same title
    treatment the rest of the site already uses. */
-#handmade-vault h2,
-#cyborg-vault h2 {
+#handmade-vault :is(h1, h2),
+#cyborg-vault :is(h1, h2) {
   margin-bottom: 2.5rem;
 }
 
@@ -6088,7 +6100,7 @@ body.modal-open {
   /* The "January8th" wordmark now lives inside this same link as the
      logo marks (previously a separate sibling of the anchor, sharing
      .footer-title's own `gap: 0.75rem` for its spacing from the logo —
-     see the "clickable wordmark" note on .footer-title h3 below) — that
+     see the "clickable wordmark" note on .footer-title h2 below) — that
      gap needs to move here now that the logo images and the heading
      are flex children of the anchor itself, not of .footer-title. */
   gap: 0.75rem;
@@ -6096,7 +6108,7 @@ body.modal-open {
   padding: 0.4rem 0.7rem;
 }
 
-.footer-title h3 {
+.footer-title h2 {
   margin: 0;
   /* This is the biggest the site name appears anywhere: --h3-size
      resolves to 45px on desktop and 32px below 750px. At the old
@@ -6131,9 +6143,10 @@ body.modal-open {
   height: 200px;
   width: 2px;
 }
-.footer-navigation h4,
-.footer-contact h4 {
+.footer-navigation h3,
+.footer-contact h3 {
   margin: 0 0 0.75rem;
+  font-size: var(--h4-size);
 }
 
 .footer-navigation ul,
@@ -6197,12 +6210,12 @@ body.modal-open {
     flex-direction: column;
     gap: 0.5rem;
   }
-  .footer-title h3 {
+  .footer-title h2 {
     font-size: clamp(1.25rem, 2.4vw, var(--h3-size));
     line-height: 1.15;
   }
-  .footer-navigation h4,
-  .footer-contact h4 {
+  .footer-navigation h3,
+  .footer-contact h3 {
     font-size: clamp(1.5rem, 3vw, var(--h4-size));
   }
 }
@@ -6822,7 +6835,7 @@ body.modal-open {
     animation: none;
     transform: none;
   }
-  #footer .footer-title h3 {
+  #footer .footer-title h2 {
     max-width: none;
     min-width: 0;
     font-size: clamp(1.25rem, 5.5vw, 1.625rem);
@@ -7148,7 +7161,7 @@ body.modal-open {
     width: clamp(96px, 9vw, 132px);
   }
 
-  .background-icon h4 {
+  .background-icon h3 {
     margin: 0;
   }
 
@@ -7247,8 +7260,8 @@ body.modal-open {
   .post-date,
   .notes-panel-title,
   .notes-panel-content :is(h1, h2, h3, h4),
-  .category-project-copy h3,
-  .case-study .archive-detail-shell > h3 {
+  .category-project-copy h2,
+  .case-study .archive-detail-shell > h2 {
     text-align: center !important;
   }
 
@@ -7487,7 +7500,7 @@ body.modal-open {
   min-width: 0;
 }
 
-.category-project-copy :is(h3, p),
+.category-project-copy :is(h2, p),
 .archive-copy :is(h2, p) {
   overflow-wrap: break-word;
 }

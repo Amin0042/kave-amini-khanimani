@@ -1,0 +1,9 @@
+# kave-amini-khanimani.ca
+# Everything public may be crawled. The style guide stays crawlable on
+# purpose: Google has to read it to see its noindex tag.
+User-agent: *
+Allow: /
+Disallow: /artifacts/
+Disallow: /tests/
+
+Sitemap: https://kave-amini-khanimani.ca/sitemap.xml
