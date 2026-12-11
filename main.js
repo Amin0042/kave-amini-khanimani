@@ -1116,6 +1116,8 @@ function initializeDigitalPortrait() {
   // Each square's corner is snapped to the device-pixel grid as well.
   function draw() {
     const ratio = field.ratio;
+    // Set every time: a wiped canvas (see onCanvasReset) forgets its scale.
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, field.width, field.height);
 
     for (let level = 0; level < LEVELS; level++) {
@@ -1290,7 +1292,45 @@ function initializeDigitalPortrait() {
     }).observe(portrait);
   }
 
+  // After a wipe, draw the portrait again; rebuild if the screen's pixel
+  // density changed meanwhile, so the squares stay sharp.
+  onCanvasReset([canvas], function () {
+    if (!field || !portrait.classList.contains("is-digital")) {
+      return;
+    }
+
+    if (field.ratio !== Math.min(window.devicePixelRatio || 1, 3)) {
+      build();
+    }
+    draw();
+  });
+
   toggle.hidden = false;
+}
+
+// Chrome can wipe a canvas to reclaim memory (screen asleep or locked, a
+// graphics driver reset, a tab left in the background for long): its
+// pixels are cleared and its drawing state reset. It fires
+// "contextrestored" on the canvas once it can be drawn on again. Safari
+// and older browsers fire nothing, so coming back to the tab (or
+// returning to the page through the back button) counts as well. The
+// caller redraws its whole picture.
+function onCanvasReset(canvases, repaint) {
+  canvases.forEach(function (canvas) {
+    canvas.addEventListener("contextrestored", repaint);
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") {
+      repaint();
+    }
+  });
+
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+      repaint();
+    }
+  });
 }
 
 // Hero images: the Iran / Memory switch. "Memory" rebuilds the hero photo
@@ -1902,6 +1942,8 @@ function setupMemoryHero(hero, settle) {
   // few thousand fills instead of the whole field.
   function drawGrains(progress, area) {
     const ratio = field.ratio;
+    // Set every time: a wiped canvas (see repaint) forgets its scale.
+    grainContext.setTransform(ratio, 0, 0, ratio, 0, 0);
     let left = -Infinity;
     let top = -Infinity;
     let right = Infinity;
@@ -2090,6 +2132,7 @@ function setupMemoryHero(hero, settle) {
     const width = field.width;
     const height = field.height;
     const seconds = now / 1000;
+    moteContext.setTransform(field.ratio, 0, 0, field.ratio, 0, 0);
     moteContext.clearRect(0, 0, width, height);
     moteContext.fillStyle = "rgb(255, 226, 160)";
 
@@ -2293,6 +2336,15 @@ function setupMemoryHero(hero, settle) {
     pointer = null;
   });
 
+  // Before the cursor starts redrawing patches, lay the whole field down
+  // once (a few milliseconds), so a canvas wiped without warning can never
+  // come back as patches (see repaint below).
+  layer.addEventListener("pointerenter", function () {
+    if (field && mode === "memory" && !rise && !unsettled) {
+      drawGrains(null);
+    }
+  });
+
   // Touch has no hover: a tap scatters the sand for a moment.
   layer.addEventListener("pointerdown", function (event) {
     disturb(event);
@@ -2347,6 +2399,45 @@ function setupMemoryHero(hero, settle) {
       }
     }).observe(hero);
   }
+
+  // Chrome may wipe a canvas, and reset its scale, to reclaim memory
+  // when the screen sleeps or locks, the graphics driver resets, or the
+  // tab sits in the background for long. The sand only redraws the
+  // patch the cursor disturbs, so after a wipe just those patches came
+  // back: a box of sand in the dark. Draw the whole field again when
+  // the canvas is restored or the page is shown again, rebuilding first
+  // if the hero's size or the screen's pixel density changed meanwhile
+  // (another monitor, a new display scale).
+  function repaint() {
+    if (!field || mode !== "memory") {
+      return;
+    }
+
+    const ratio = Math.min(
+      window.devicePixelRatio || 1,
+      field.width * field.height > 600000 ? 2 : 3
+    );
+
+    if (
+      ratio !== field.ratio ||
+      field.width !== hero.clientWidth ||
+      field.height !== hero.clientHeight
+    ) {
+      if (build()) {
+        drawStill();
+        wake();
+      }
+      return;
+    }
+
+    if (!rise) {
+      drawGrains(null);
+    }
+    drawMotes(window.performance.now(), 0);
+    wake();
+  }
+
+  onCanvasReset([grainCanvas, moteCanvas], repaint);
 
   let start = "memory";
 
