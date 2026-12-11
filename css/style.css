@@ -7504,3 +7504,62 @@ body.modal-open {
 .archive-copy :is(h2, p) {
   overflow-wrap: break-word;
 }
+
+/*==================== Phone measure ====================*/
+/* Phones (≤ 750px; iPhone 15 Pro is 393px wide). The side spacing used
+   to stack up: 32px of section padding, then a paragraph's or card's
+   own inset, then the card's padding. The Design Systems card was left
+   with 207px for text, about 20 characters a line. Here every page gets
+   one 20px gutter, cards keep a single 20px inset, and body copy is set
+   at 17px, so centred lines carry about 35–45 characters. Kept last in
+   the sheet so it outranks the scattered section rules above. */
+@media (max-width: 750px) {
+  :root {
+    --body-copy-font-size: 1.0625rem;
+  }
+
+  .section {
+    padding-inline: 1.25rem;
+  }
+
+  /* The section gutter is the margin now: no second inset inside it. */
+  #hero > p,
+  .about-container {
+    padding-inline: 0;
+  }
+
+  /* About: the four Background cards. */
+  .background {
+    margin-inline: 0;
+  }
+  .background-section {
+    padding-inline: 1.25rem;
+  }
+
+  /* Typography / Graphic Design / Motion Graphics / Design Systems. */
+  .category-projects {
+    width: 100%;
+  }
+  .category-project {
+    padding: 1.5rem 1.25rem;
+  }
+
+  /* The Archive's vault cards are sections too: keep their own inset. */
+  .archive-personal {
+    padding-inline: 0.75rem;
+  }
+
+  /* Archive and Motion Vault cards: same text size as the rest. */
+  .archive-personal .archive-copy p,
+  .motion-collection .effects-card-info p {
+    font-size: var(--body-copy-font-size);
+  }
+}
+
+/* Case studies already use a slimmer 12px page gutter around their
+   card; keep it, or the line above would widen it to 20px. */
+@media (max-width: 576px) {
+  .archive-detail-page {
+    padding-inline: 0.75rem;
+  }
+}
